@@ -1,8 +1,8 @@
 package com.tmps.chain;
 
-import com.tmps.domain.Ticket;
+import com.tmps.observer.Order;
 
 public interface Handler {
-    void handle(Ticket ticket, int priority);
-    Handler setNext(Handler next);
+    void handle(Order order);
+    Handler setNext(Handler handler);
 }

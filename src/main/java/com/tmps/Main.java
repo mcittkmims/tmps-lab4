@@ -1,32 +1,42 @@
 package com.tmps;
 
 import com.tmps.chain.*;
-import com.tmps.domain.Status;
-import com.tmps.domain.Ticket;
-import com.tmps.observer.EmailNotifier;
-import com.tmps.observer.DashboardNotifier;
-import com.tmps.strategy.PriorityStrategy;
-import com.tmps.strategy.VipFirstPriorityStrategy;
+import com.tmps.observer.ConsoleObserver;
+import com.tmps.observer.FileObserver;
+import com.tmps.observer.Order;
+import com.tmps.strategy.BlackFridayStrategy;
+import com.tmps.strategy.PercentageDiscountStrategy;
+import com.tmps.strategy.PricingStrategy;
 
 public class Main {
     public static void main(String[] args) {
-        // Strategy choice
-        PriorityStrategy strategy = new VipFirstPriorityStrategy();
+        Order order = new Order("ORD-1", "Alice", 100.0);
 
-        // Chain of Responsibility
-        Handler l1 = new Level1Support();
-        Handler l2 = l1.setNext(new Level2Support());
-        l2.setNext(new Level3Support());
+        order.addObserver(new ConsoleObserver());
+        order.addObserver(new FileObserver());
 
-        // Create ticket
-        Ticket ticket = new Ticket("Cannot login", true); // VIP user
-        ticket.addObserver(new EmailNotifier());          // OBSERVER
-        ticket.addObserver(new DashboardNotifier());      // OBSERVER
+        PricingStrategy strategy;
 
-        int priority = strategy.computePriority(ticket);  // STRATEGY
-        System.out.println("Computed priority: " + priority);
+        boolean isBlackFriday = true;
+        if (isBlackFriday) {
+            strategy = new BlackFridayStrategy();
+        } else {
+            strategy = new PercentageDiscountStrategy(0.10);
+        }
 
-        ticket.setStatus(Status.IN_PROGRESS);
-        l1.handle(ticket, priority);                      // CHAIN
+
+        Handler discoundHandler = new DiscountHandler(strategy);
+        Handler stockCheck = new StockCheckHandler();
+        Handler paymentHandler = new PaymentHandler();
+        Handler completionHandler = new CompletionHandler();
+
+        stockCheck
+                .setNext(discoundHandler)
+                .setNext(paymentHandler)
+                .setNext(completionHandler);
+
+        stockCheck.handle(order);
+
+        System.out.println("Final order state: " + order);
     }
 }

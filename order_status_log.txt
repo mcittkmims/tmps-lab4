@@ -1,0 +1,6 @@
+[2025-12-01 22:49:23] Order: ORD-1 | Customer: Alice | Status: NEW → FAILED | Amount: $75.00
+[2025-12-01 22:57:59] Order: ORD-1 | Customer: Alice | Status: NEW → VALIDATED | Amount: $0.00
+[2025-12-01 22:57:59] Order: ORD-1 | Customer: Alice | Status: VALIDATED → FAILED | Amount: $75.00
+[2025-12-01 22:58:25] Order: ORD-1 | Customer: Alice | Status: NEW → VALIDATED | Amount: $0.00
+[2025-12-01 22:58:25] Order: ORD-1 | Customer: Alice | Status: VALIDATED → PAID | Amount: $75.00
+[2025-12-01 22:58:25] Order: ORD-1 | Customer: Alice | Status: PAID → COMPLETED | Amount: $75.00
